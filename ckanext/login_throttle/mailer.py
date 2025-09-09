@@ -6,6 +6,7 @@ import flask
 from ckan.common import config
 from ckan.lib.base import render
 from ckan.lib.mailer import mail_user
+import ckan.lib.helpers as h
 
 import ckanext.login_throttle.config as throttle_config
 
@@ -31,7 +32,7 @@ def notify_lockout(user, lockout_timeout):
         "site_title": config.get("ckan.site_title"),
         "site_url": config.get("ckan.site_url"),
         "user_name": user.name,
-        "password_reset_url": config.get("ckan.site_url").rstrip("/") + "/user/login",
+        "password_reset_url": h.url_for("user.request_reset"),
         "lockout_mins": lockout_timeout // 60,
     }
 
