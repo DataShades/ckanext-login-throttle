@@ -32,7 +32,7 @@ def notify_lockout(user, lockout_timeout):
         "site_title": config.get("ckan.site_title"),
         "site_url": config.get("ckan.site_url"),
         "user_name": user.name,
-        "password_reset_url": h.url_for("user.request_reset"),
+        "password_reset_url": h.url_for("user.request_reset", _external=True),
         "lockout_mins": lockout_timeout // 60,
     }
 
