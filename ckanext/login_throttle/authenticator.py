@@ -1,32 +1,25 @@
-import logging
-
 from ckan.lib.authenticator import default_authenticate
-import ckan.plugins.toolkit as tk
-from ckan.model import User, AnonymousUser
+from ckan.model import AnonymousUser, User
 
-from .login_throttle import LoginThrottle
 import ckanext.login_throttle.config as throttle_config
 
-log = logging.getLogger(__name__)
+from .api import (
+    get_login_throttle_key,
+    get_request_ip_address,
+    is_login_locked,
+    record_failed_login,
+)
+from .login_throttle import LoginThrottle
 
-
-def get_request_ip_address(request):
-    """Retrieves the IP address from the request if possible"""
-    remote_addr = request.headers.get("X-Forwarded-For") or request.environ.get(
-        "REMOTE_ADDR"
-    )
-    if remote_addr is None:
-        log.critical("X-Forwarded-For header/REMOTE_ADDR missing from request.")
-
-    return remote_addr
-
-
-def get_login_throttle_key(request, user_name):
-    login_throttle_key = get_request_ip_address(request)
-    if throttle_config.login_throttle_brute_force_key() == "user_name":
-        login_throttle_key = user_name
-
-    return login_throttle_key
+__all__ = [
+    "authenticate",
+    "get_address_throttle",
+    "get_login_throttle_key",
+    "get_request_ip_address",
+    "get_user_throttle",
+    "reset_address_throttle",
+    "reset_user_throttle",
+]
 
 
 def get_user_throttle(user_name):
@@ -66,19 +59,9 @@ def authenticate(identity):
     except KeyError:
         return None
 
-    login_throttle_key = get_login_throttle_key(tk.request, user_name)
-
-    if login_throttle_key is None:
-        return None
-
-    throttle = LoginThrottle(User.by_name(user_name), login_throttle_key)
-    # Check if there is a lock on the requested user, and abort if
-    # we have a lock.
-
-    if throttle.is_locked():
+    if is_login_locked(user_name):
         return AnonymousUser()
 
     if ckan_auth_result is None:
-        # Increment the throttle counter if the login failed.
-        throttle.increment()
+        record_failed_login(user_name)
         return None

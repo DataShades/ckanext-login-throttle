@@ -57,6 +57,27 @@ To install ckanext-login-throttle:
      sudo service apache2 reload
 
 
+## Integration API
+
+Login flows that do not call CKAN's `IAuthenticator.authenticate()` can use the
+same configured throttle directly:
+
+```python
+from ckanext.login_throttle.api import is_login_locked, record_failed_login
+
+if is_login_locked(login):
+    return locked_response
+
+result = check_credentials()
+if not result:
+    record_failed_login(login)
+```
+
+Both functions use the configured IP- or username-based key and the current
+request. Credential validation remains the responsibility of the calling login
+flow.
+
+
 ## Config settings
 
 #### ckanext.login_throttle.lock_timeout
