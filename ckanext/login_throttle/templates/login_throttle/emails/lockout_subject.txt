@@ -1,1 +1,3 @@
+{% trans %}
 Too many logins detected for {{ site_title }}
+{% endtrans %}

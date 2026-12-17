@@ -1,0 +1,56 @@
+# Chinese (Traditional, Taiwan) translations for ckanext-login-throttle.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the
+# ckanext-login-throttle
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ckanext-login-throttle 1.0.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 16:47+0800\n"
+"PO-Revision-Date: 2026-12-01 16:52+0800\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_Hant_TW\n"
+"Language-Team: zh_Hant_TW <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#: ckanext/login_throttle/templates/login_throttle/emails/lockout_footer.txt:1
+#, python-format
+msgid "Have a nice day. -- Message sent by %(site_title)s (%(site_url)s)"
+msgstr ""
+"祝您有個美好的一天。\n"
+"\n"
+"--\n"
+"此信件是由 %(site_title)s（%(site_url)s）寄發"
+
+#: ckanext/login_throttle/templates/login_throttle/emails/lockout_mail.txt:1
+#, python-format
+msgid ""
+"Dear %(user_name)s, We have detected an unusually large number of login "
+"attempts for your account. As a security precaution, we have temporarily "
+"locked your account. Please allow at least %(lockout_mins)s minutes "
+"before attempting to log in again. If you would like to reset your "
+"password, you can use the form provided at %(password_reset_url)s. For "
+"any other questions please contact a site administrator."
+msgstr ""
+"%(user_name)s 您好，\n"
+"\n"
+"我們偵測到您的帳號有異常大量的登入嘗試。\n"
+"\n"
+"基於安全考量，我們已暫時鎖定您的帳號。請至少等待 %(lockout_mins)s 分鐘後再嘗試登入。\n"
+"\n"
+"如果您想重設密碼，請點擊後方連結修改密碼：%(password_reset_url)s。\n"
+"\n"
+"如有其他疑問，請聯絡系統管理員。"
+
+#: ckanext/login_throttle/templates/login_throttle/emails/lockout_subject.txt:1
+#, python-format
+msgid "Too many logins detected for %(site_title)s"
+msgstr "偵測到多次嘗試登入 %(site_title)s 失敗"
+

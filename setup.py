@@ -16,6 +16,7 @@ setup(
             ('**.py', 'python', None),
             ('**.js', 'javascript', None),
             ('**/templates/**.html', 'ckan', None),
+            ('**/templates/**.txt', 'ckan', None),
         ],
     }
 )

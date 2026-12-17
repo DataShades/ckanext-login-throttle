@@ -1,5 +1,6 @@
 import ckan.plugins as plugins
 import ckan.plugins.toolkit as tk
+from ckan.lib.plugins import DefaultTranslation
 
 from .authenticator import authenticate
 from . import cli
@@ -9,9 +10,10 @@ from . import cli
 @tk.blanket.cli(cli.get_commands)
 @tk.blanket.actions
 @tk.blanket.auth_functions
-class LoginThrottlePlugin(plugins.SingletonPlugin):
+class LoginThrottlePlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.IConfigurer)
     plugins.implements(plugins.IAuthenticator, inherit=True)
+    plugins.implements(plugins.ITranslation)
 
     # IConfigurer
 

@@ -1,3 +1,4 @@
+{% trans %}
 Dear {{ user_name }},
 
 We have detected an unusually large number of login attempts for your account. 
@@ -7,3 +8,4 @@ As a security precaution, we have temporarily locked your account. Please allow 
 If you would like to reset your password, you can use the form provided at {{ password_reset_url }}.
 
 For any other questions please contact a site administrator.
+{% endtrans %}
